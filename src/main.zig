@@ -22,6 +22,7 @@ pub fn main() !void {
 
     const window = try zglfw.Window.create(800, 500, window_title, null);
     defer window.destroy();
+    defer zgui.plot.deinit();
     window.setSizeLimits(400, 400, -1, -1);
 
     var gpa_state = std.heap.GeneralPurposeAllocator(.{}){};
@@ -51,6 +52,7 @@ pub fn main() !void {
     };
 
     zgui.init(gpa);
+    zgui.plot.init();
     defer zgui.deinit();
 
     zgui.backend.init(
@@ -62,6 +64,13 @@ pub fn main() !void {
     defer zgui.backend.deinit();
 
     zgui.getStyle().scaleAllSizes(scale_factor);
+
+    {
+        zgui.plot.getStyle().line_weight = 3.0;
+        const plot_style = zgui.plot.getStyle();
+        plot_style.marker = .circle;
+        plot_style.marker_size = 5.0;
+    }
 
     while (!window.shouldClose() and window.getKey(.escape) != .press) {
         zglfw.pollEvents();
@@ -78,6 +87,38 @@ pub fn main() !void {
         if (zgui.begin("My window", .{})) {
             if (zgui.button("Press me!", .{ .w = 200.0 })) {
                 std.debug.print("Button pressed\n", .{});
+            }
+        }
+        if (zgui.collapsingHeader("Plot: Scatter", .{})) {
+            zgui.plot.pushStyleVar1f(.{ .idx = .marker_size, .v = 3.0 });
+            zgui.plot.pushStyleVar1f(.{ .idx = .marker_weight, .v = 1.0 });
+            if (zgui.plot.beginPlot("Scatter Plot", .{ .flags = .{ .no_title = true } })) {
+                zgui.plot.setupAxis(.x1, .{ .label = "xaxis" });
+                zgui.plot.setupAxisLimits(.x1, .{ .min = 0, .max = 5 });
+                zgui.plot.setupLegend(.{ .north = true, .east = true }, .{});
+                zgui.plot.setupFinish();
+                zgui.plot.plotScatterValues("y data", i32, .{ .v = &.{ 0, 1, 0, 1, 0, 1 } });
+                zgui.plot.plotScatter("xy data", f32, .{
+                    .xv = &.{ 0.1, 0.2, 0.5, 2.5 },
+                    .yv = &.{ 0.1, 0.3, 0.5, 0.9 },
+                });
+                zgui.plot.endPlot();
+            }
+            zgui.plot.popStyleVar(.{ .count = 2 });
+        }
+        zgui.end();
+        if (zgui.begin("Plot", .{})) {
+            if (zgui.plot.beginPlot("Line Plot", .{ .h = -1.0 })) {
+                zgui.plot.setupAxis(.x1, .{ .label = "xaxis" });
+                zgui.plot.setupAxisLimits(.x1, .{ .min = 0, .max = 5 });
+                zgui.plot.setupLegend(.{ .south = true, .west = true }, .{});
+                zgui.plot.setupFinish();
+                zgui.plot.plotLineValues("y data", i32, .{ .v = &.{ 0, 1, 0, 1, 0, 1 } });
+                zgui.plot.plotLine("xy data", f32, .{
+                    .xv = &.{ 0.1, 0.2, 0.5, 2.5 },
+                    .yv = &.{ 0.1, 0.3, 0.5, 0.9 },
+                });
+                zgui.plot.endPlot();
             }
         }
         zgui.end();
