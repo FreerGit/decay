@@ -505,9 +505,9 @@ dependencies = [
 
 [[package]]
 name = "easy-imgui"
-version = "0.6.1"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d00a6e984767c138111253341f74b0c97a78c375a250f902b2f2402c9a4e3131"
+checksum = "86b7e4b06c666cdb8ff295f946a7c51c39d7e95d175381301198deef78bb6040"
 dependencies = [
  "bitflags 2.6.0",
  "cgmath",
@@ -519,9 +519,9 @@ dependencies = [
 
 [[package]]
 name = "easy-imgui-renderer"
-version = "0.6.1"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4270fa256508d81dcfe895f84e52f800df9c60cddf8b7277ffe77acaede2d8d"
+checksum = "999d8bf71a8c207e9785659cd86fe556da9a6da329c851ebe160638b075a0a65"
 dependencies = [
  "anyhow",
  "cgmath",
@@ -534,9 +534,9 @@ dependencies = [
 
 [[package]]
 name = "easy-imgui-sys"
-version = "0.6.1"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "577117510c328144c5f3f14c8b87a2993fabaf4195d898e55ef09d06824e85a4"
+checksum = "9adbdac097e83bca4df494149634a0fe0276ed353eb0fc1834f42494aa59ab5f"
 dependencies = [
  "bindgen",
  "cc",
@@ -546,9 +546,9 @@ dependencies = [
 
 [[package]]
 name = "easy-imgui-window"
-version = "0.6.1"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9852e0b902ef4dac694d7e157617f4757e43b590b5734804d1156da7b2ad7e0b"
+checksum = "fcfb3b4e89f1f8be62c515f2ee0b062cfabb84d3c3472e058285b0e5c262dfa3"
 dependencies = [
  "anyhow",
  "arboard",
@@ -718,9 +718,9 @@ checksum = "d2fabcfbdc87f4758337ca535fb41a6d701b65693ce38287d856d1674551ec9b"
 
 [[package]]
 name = "glow"
-version = "0.13.1"
+version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bd348e04c43b32574f2de31c8bb397d96c9fcfa1371bd4ca6d8bdc464ab121b1"
+checksum = "f865cbd94bd355b89611211e49508da98a1fce0ad755c1e8448fb96711b24528"
 dependencies = [
  "js-sys",
  "slotmap",
